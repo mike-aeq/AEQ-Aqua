@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Æ. Aqua Middle East | Technical Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+            --accent-blue: #007AFF;
+        }
+
+        body {
+            font-family: var(--apple-font);
+            background-color: #FFFFFF;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 380px;
+            max-height: 500px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 24px;
+            transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-link {
+            color: #86868b;
+            font-weight: 400;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .nav-link.active {
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #1d1d1f;
+            border-radius: 2px;
+        }
+
+        .btn-action {
+            background-color: #1d1d1f;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 980px;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-action:hover {
+            opacity: 0.8;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #e5e5e7;
+            border-radius: 2px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            margin-top: -9px;
+            cursor: pointer;
+            border: 0.5px solid rgba(0,0,0,0.04);
+        }
+
+        .section-animate {
+            animation: slideUp 0.7s cubic-bezier(0, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-text {
+            letter-spacing: -0.03em;
+            font-weight: 700;
+        }
+
+        .quantum-badge {
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+    <!-- Chosen Palette: Apple Pure with Sky Blue Accent -->
+    <!-- Application Structure Plan: 
+         1. Executive Perspective: The fundamental shift from thermodynamics to quantum probability.
+         2. Market Intelligence: GCC water-energy nexus and desalination dependency metrics.
+         3. The Quantum Core: Interactive molecule capture probability simulation.
+         4. Capital Deployment: Series A funding roadmap ($12.5M).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="selection:bg-blue-100">
+
+    <!-- Global Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="app.nav('thesis')">
+                <span class="logo-text text-xl">Æ. Aqua <span class="font-light text-sky-500">Middle East.</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <button onclick="app.nav('thesis')" class="nav-link active text-xs uppercase tracking-widest" data-link="thesis">Thesis</button>
+                <button onclick="app.nav('market')" class="nav-link text-xs uppercase tracking-widest" data-link="market">Market</button>
+                <button onclick="app.nav('quantum')" class="nav-link text-xs uppercase tracking-widest" data-link="quantum">Quantum</button>
+                <button onclick="app.nav('funding')" class="nav-link text-xs uppercase tracking-widest" data-link="funding">Funding</button>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-[10px] font-bold text-gray-400 border border-gray-200 px-2 py-0.5 rounded uppercase">Confidential</span>
+                <button class="btn-action text-xs">Data Room</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Sections -->
+    <main class="pt-28 pb-20 max-w-6xl mx-auto px-6">
+
+        <!-- THESIS SECTION -->
+        <section id="view-thesis" class="section-animate">
+            <div class="max-w-3xl mb-16">
+                <h2 class="text-blue-600 font-bold text-sm tracking-widest uppercase mb-4">Technical Strategy</h2>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-8">Probability is the <br>new source code.</h1>
+                <p class="text-xl md:text-2xl text-gray-500 leading-relaxed font-light">
+                    In the Middle East, traditional atmospheric water generation hits a thermodynamic wall at 40°C and 20% humidity. Æ. Aqua bypasses this via <span class="text-black font-normal">Quantum Molecule Mapping</span>—predicting the atomic capture of water vapor before the phase change occurs.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-20">
+                <div class="glass-card p-8">
+                    <p class="text-gray-400 text-[10px] uppercase font-bold tracking-widest mb-1">Threshold</p>
+                    <p class="text-3xl font-bold">12% RH</p>
+                    <p class="text-xs text-gray-500 mt-2">Operational viability in hyper-arid zones.</p>
+                </div>
+                <div class="glass-card p-8">
+                    <p class="text-gray-400 text-[10px] uppercase font-bold tracking-widest mb-1">Efficiency</p>
+                    <p class="text-3xl font-bold">0.18 <span class="text-sm">kWh/L</span></p>
+                    <p class="text-xs text-gray-500 mt-2">Energy consumption at scale deployment.</p>
+                </div>
+                <div class="glass-card p-8">
+                    <p class="text-gray-400 text-[10px] uppercase font-bold tracking-widest mb-1">Yield Delta</p>
+                    <p class="text-3xl font-bold">x3.4</p>
+                    <p class="text-xs text-gray-500 mt-2">Versus linear compressor technologies.</p>
+                </div>
+                <div class="glass-card p-8">
+                    <p class="text-gray-400 text-[10px] uppercase font-bold tracking-widest mb-1">Edge Compute</p>
+                    <p class="text-3xl font-bold">4.2 <span class="text-sm">TOPS</span></p>
+                    <p class="text-xs text-gray-500 mt-2">On-device quantum-probabilistic inferencing.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-10 bg-gray-50/50">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold">Thermodynamic Performance Gap</h3>
+                        <p class="text-gray-500 text-sm">Comparing Capture Efficiency at Low Partial Vapor Pressure</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex items-center gap-2 text-[10px] font-bold text-blue-600 tracking-widest"><div class="w-2 h-2 rounded-full bg-blue-600"></div> Æ. AQUA</div>
+                        <div class="flex items-center gap-2 text-[10px] font-bold text-gray-300 tracking-widest"><div class="w-2 h-2 rounded-full bg-gray-300"></div> LEGACY AWG</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="efficiencyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARKET SECTION -->
+        <section id="view-market" class="hidden section-animate">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold tracking-tight mb-8">The MENA <br>Water-Energy Nexus.</h2>
+                    <div class="space-y-8">
+                        <div class="p-6 border-l-2 border-black">
+                            <h4 class="font-bold text-lg mb-2">Desalination Dependency</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">Gulf nations currently spend up to 15% of national power generation on water desalination. The environmental cost in brine discharge is reaching a critical ecological tipping point.</p>
+                        </div>
+                        <div class="p-6 border-l-2 border-blue-500">
+                            <h4 class="font-bold text-lg mb-2">The Decentralization Mandate</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">NEOM, Red Sea Global, and Dubai 2040 require off-grid, sustainable water sources that don't depend on massive infrastructure. Our solution is "Water-at-the-Edge."</p>
+                        </div>
+                        <div class="p-6 border-l-2 border-gray-200">
+                            <h4 class="font-bold text-lg mb-2">Market Magnitude</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">A $4.2B annual spending gap exists for high-purity water in regional industrial and residential smart-city clusters.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8">
+                    <h3 class="text-center font-bold text-sm uppercase tracking-widest mb-10 text-gray-400">Projected Arid Zone Water Deficit (m³)</h3>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUANTUM SECTION -->
+        <section id="view-quantum" class="hidden section-animate">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">The Quantum Probability Engine</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Our <span class="quantum-badge font-bold">Q-Core NPU</span> calculates the 4th-dimensional binding energy of water molecules across our Metal-Organic Frameworks in real-time.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Controls -->
+                <div class="glass-card p-10 col-span-1">
+                    <h3 class="font-bold text-sm uppercase tracking-tighter mb-10">Environment Calibration</h3>
+                    
+                    <div class="space-y-12">
+                        <div>
+                            <div class="flex justify-between mb-4">
+                                <label class="text-[10px] font-bold text-gray-400 uppercase">Ambient Heat</label>
+                                <span id="label-temp" class="text-sm font-bold">45°C</span>
+                            </div>
+                            <input type="range" id="sim-temp" min="15" max="55" value="45">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-4">
+                                <label class="text-[10px] font-bold text-gray-400 uppercase">Relative Humidity</label>
+                                <span id="label-hum" class="text-sm font-bold">15%</span>
+                            </div>
+                            <input type="range" id="sim-hum" min="5" max="90" value="15">
+                        </div>
+
+                        <div class="pt-10 border-t border-gray-100">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-[10px] font-bold text-blue-600 uppercase mb-1">Q-Optimization Yield</p>
+                                    <p id="res-q" class="text-4xl font-bold tracking-tighter">12.4 L/hr</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] font-bold text-gray-300 uppercase mb-1">Linear Logic</p>
+                                    <p id="res-l" class="text-xl font-bold text-gray-300 tracking-tighter">0.0 L/hr</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Visual -->
+                <div class="glass-card p-8 col-span-2">
+                    <div class="flex justify-between items-center mb-10">
+                        <div>
+                            <h3 class="font-bold">Molecule Capture Probability</h3>
+                            <p class="text-xs text-gray-400">Stochastic Mapping of MOF Binding States</p>
+                        </div>
+                        <div class="px-3 py-1 bg-green-50 text-green-600 text-[10px] font-bold rounded-full uppercase tracking-tighter">Engine Optimized</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="simChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUNDING SECTION -->
+        <section id="view-funding" class="hidden section-animate">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl font-bold tracking-tight mb-4">Capital Deployment</h2>
+                    <p class="text-gray-500 font-light text-lg">Series A: <span class="text-black font-bold">$12,500,000</span> for Infrastructure Scaling</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <div class="chart-container">
+                        <canvas id="fundChart"></canvas>
+                    </div>
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-2xl bg-black text-white flex items-center justify-center font-bold flex-shrink-0">45%</div>
+                            <div>
+                                <h4 class="font-bold">NPU Fabrication & MOF Synthesis</h4>
+                                <p class="text-sm text-gray-500 mt-1">Scaling the synthesis of cobalt-based frameworks and finalizing the Æ-1 silicon architecture.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">30%</div>
+                            <div>
+                                <h4 class="font-bold">Regional Deployment Hubs</h4>
+                                <p class="text-sm text-gray-500 mt-1">Deployment of 50 containerized units across Saudi Giga-projects and UAE districts.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-2xl bg-gray-100 text-black flex items-center justify-center font-bold flex-shrink-0">25%</div>
+                            <div>
+                                <h4 class="font-bold">Strategic Talent Acquisition</h4>
+                                <p class="text-sm text-gray-500 mt-1">Acquisition of deep-tech talent in thermal physics and quantum computing within the MENA region.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-24 p-12 glass-card bg-black text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-10 text-8xl">💧</div>
+                    <h3 class="text-2xl font-bold mb-8 text-white">Unit Economics</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Target Unit Cost</p>
+                            <p class="text-3xl font-bold mt-2">$28,500</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Service Life</p>
+                            <p class="text-3xl font-bold mt-2">12 Years</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">IRR (Project)</p>
+                            <p class="text-3xl font-bold mt-2">32%</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">LCOW (per m³)</p>
+                            <p class="text-3xl font-bold mt-2">$0.85</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="border-t border-gray-100 pt-16 pb-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <span class="logo-text text-xl">Æ. Aqua <span class="font-light text-sky-500">Middle East.</span></span>
+            </div>
+            <div class="flex gap-10 text-xs text-gray-400 font-bold uppercase tracking-widest">
+                <a href="#" class="hover:text-black transition-colors">Technical Specs</a>
+                <a href="#" class="hover:text-black transition-colors">Regional Licenses</a>
+                <a href="#" class="hover:text-black transition-colors">Partnerships</a>
+            </div>
+            <div class="text-[10px] text-gray-300 font-mono">
+                SECURE DOCUMENT REF: AE-AQ-ME-STRAT-2026
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const app = {
+            state: {
+                current: 'thesis',
+                temp: 45,
+                hum: 15,
+                charts: {}
+            },
+
+            init() {
+                this.bindEvents();
+                this.initCharts();
+                this.updateSimulation();
+            },
+
+            nav(id) {
+                this.state.current = id;
+                document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+                document.getElementById(`view-${id}`).classList.remove('hidden');
+                document.querySelectorAll('.nav-link').forEach(l => {
+                    l.classList.toggle('active', l.dataset.link === id);
+                });
+                Object.values(this.state.charts).forEach(c => c.resize());
+            },
+
+            bindEvents() {
+                const tIn = document.getElementById('sim-temp');
+                const hIn = document.getElementById('sim-hum');
+
+                tIn.addEventListener('input', (e) => {
+                    this.state.temp = e.target.value;
+                    document.getElementById('label-temp').innerText = `${this.state.temp}°C`;
+                    this.updateSimulation();
+                });
+
+                hIn.addEventListener('input', (e) => {
+                    this.state.hum = e.target.value;
+                    document.getElementById('label-hum').innerText = `${this.state.hum}%`;
+                    this.updateSimulation();
+                });
+            },
+
+            updateSimulation() {
+                const qYield = (this.state.hum * 0.65 + (this.state.temp * 0.08)).toFixed(1);
+                const lYield = this.state.hum < 35 ? "0.0" : ((this.state.hum - 35) * 0.2).toFixed(1);
+
+                document.getElementById('res-q').innerText = `${qYield} L/hr`;
+                document.getElementById('res-l').innerText = `${lYield} L/hr`;
+
+                if(this.state.charts.sim) {
+                    const base = [0.05, 0.15, 0.45, 0.85, 0.94, 0.98, 0.99];
+                    const shift = this.state.hum / 100;
+                    this.state.charts.sim.data.datasets[0].data = base.map(p => Math.min(0.99, p + shift * 0.1));
+                    this.state.charts.sim.update('none');
+                }
+            },
+
+            initCharts() {
+                Chart.defaults.font.family = '-apple-system, sans-serif';
+                Chart.defaults.color = '#86868b';
+
+                // 1. Efficiency Chart
+                const ctxEff = document.getElementById('efficiencyChart').getContext('2d');
+                this.state.charts.eff = new Chart(ctxEff, {
+                    type: 'line',
+                    data: {
+                        labels: ['10%', '20%', '30%', '40%', '50%', '60%'],
+                        datasets: [
+                            {
+                                label: 'Æ. Aqua',
+                                data: [18, 42, 65, 82, 94, 98],
+                                borderColor: '#007AFF',
+                                borderWidth: 3,
+                                pointRadius: 0,
+                                tension: 0.4,
+                                fill: true,
+                                backgroundColor: 'rgba(0, 122, 255, 0.03)'
+                            },
+                            {
+                                label: 'Legacy AWG',
+                                data: [0, 0, 5, 25, 45, 60],
+                                borderColor: '#e5e5e7',
+                                borderWidth: 2,
+                                pointRadius: 0,
+                                tension: 0.4,
+                                borderDash: [5, 5]
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { display: false },
+                            x: { grid: { display: false }, border: { display: false } }
+                        }
+                    }
+                });
+
+                // 2. Market Gap
+                const ctxMar = document.getElementById('marketChart').getContext('2d');
+                this.state.charts.market = new Chart(ctxMar, {
+                    type: 'bar',
+                    data: {
+                        labels: ['KSA', 'UAE', 'Oman', 'Qatar', 'Kuwait'],
+                        datasets: [{
+                            data: [820, 640, 310, 480, 510],
+                            backgroundColor: '#1d1d1f',
+                            borderRadius: 12
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { grid: { color: '#f5f5f7' }, border: { display: false } },
+                            x: { grid: { display: false }, border: { display: false } }
+                        }
+                    }
+                });
+
+                // 3. Simulation Chart
+                const ctxSim = document.getElementById('simChart').getContext('2d');
+                this.state.charts.sim = new Chart(ctxSim, {
+                    type: 'line',
+                    data: {
+                        labels: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'],
+                        datasets: [
+                            {
+                                data: [0.05, 0.15, 0.45, 0.85, 0.94, 0.98, 0.99],
+                                borderColor: '#007AFF',
+                                borderWidth: 4,
+                                pointRadius: 4,
+                                pointBackgroundColor: '#fff',
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { min: 0, max: 1, grid: { color: '#f5f5f7' }, border: { display: false } },
+                            x: { display: false }
+                        }
+                    }
+                });
+
+                // 4. Fund Chart
+                const ctxFund = document.getElementById('fundChart').getContext('2d');
+                this.state.charts.fund = new Chart(ctxFund, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['R&D', 'Pilot', 'Ops'],
+                        datasets: [{
+                            data: [45, 30, 25],
+                            backgroundColor: ['#1d1d1f', '#007AFF', '#e5e5e7'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '85%',
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+        };
+
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>
